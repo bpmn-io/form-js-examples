@@ -1,0 +1,32 @@
+body {
+  max-width: 64rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.roster {
+  align-self: start;
+  background: #f0f2f5;
+  padding: 0 1rem 1rem;
+}
+
+.roster fieldset + fieldset {
+  margin-top: 1rem;
+}
+
+.roster label {
+  display: block;
+}
+
+@media (max-width: 48rem) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
