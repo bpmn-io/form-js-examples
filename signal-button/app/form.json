@@ -62,7 +62,7 @@
       "label": "Assign to",
       "valuesExpression": "=get value(roster, team)",
       "validate": { "required": true },
-      "conditional": { "hide": "=strategy != \"escalate\" or team = null or roster = null" }
+      "conditional": { "hide": "=strategy != \"escalate\" or team = null" }
     },
     {
       "type": "button",
