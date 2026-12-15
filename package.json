@@ -28,6 +28,7 @@
   },
   "workspaces": [
     "custom-button",
-    "custom-components"
+    "custom-components",
+    "signal-button"
   ]
 }

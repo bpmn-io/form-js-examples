@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support desk | form-js signal button</title>
+</head>
+<body>
+  <h1>Support desk</h1>
+  <main>
+    <section class="roster">
+      <h2>CRM team roster</h2>
+      <p>Check who is available, then refresh the roster in the ticket form.</p>
+      <fieldset id="l2">
+        <legend>L2 support</legend>
+        <label><input type="checkbox" value="Anna Berg" checked> Anna Berg</label>
+        <label><input type="checkbox" value="Tom Fischer" checked> Tom Fischer</label>
+        <label><input type="checkbox" value="Lena Wolf"> Lena Wolf</label>
+      </fieldset>
+      <fieldset id="l3">
+        <legend>L3 support</legend>
+        <label><input type="checkbox" value="Eva Brandt" checked> Eva Brandt</label>
+        <label><input type="checkbox" value="Karl Meyer" checked> Karl Meyer</label>
+        <label><input type="checkbox" value="Nina Petrova"> Nina Petrova</label>
+      </fieldset>
+    </section>
+    <section>
+      <h2>Support ticket</h2>
+      <div id="form"></div>
+      <p id="status" role="status"></p>
+      <button id="next-ticket" type="button" hidden>Next ticket</button>
+    </section>
+  </main>
+  <script src="./index.js"></script>
+</body>
+</html>
