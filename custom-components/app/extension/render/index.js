@@ -10,6 +10,8 @@ class CustomFormFields {
   }
 }
 
+CustomFormFields.$inject = [ 'formFields' ];
+
 
 export default {
   __init__: [ 'rangeField' ],
