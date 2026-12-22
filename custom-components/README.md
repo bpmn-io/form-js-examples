@@ -137,6 +137,8 @@ class CustomFormFields {
   }
 }
 
+CustomFormFields.$inject = [ 'formFields' ];
+
 
 export default {
   __init__: [ 'rangeField' ],
@@ -273,6 +275,44 @@ new FormPlayground({
   ]
 });
 ```
+
+## Using Vite
+
+This example is bundled with webpack. The [webpack configuration](./webpack.config.js) replaces the `preact` copy that ships with `@bpmn-io/properties-panel`, so that the custom entries and the properties panel share a single `preact` instance. Without it, components like `NumberFieldEntry` fail as soon as they use a hook.
+
+With [Vite](https://vite.dev/) the same can be achieved via the following configuration:
+
+```js
+// vite.config.js
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  resolve: {
+    alias: [
+      { find: /^\.\.\/preact$/, replacement: 'preact' },
+      { find: /^\.\.\/preact\/(hooks|jsx-runtime|compat)$/, replacement: 'preact/$1' }
+    ],
+    dedupe: [ 'preact' ]
+  },
+  optimizeDeps: {
+
+    // pre-bundling happens before the aliases apply
+    exclude: [ '@bpmn-io/properties-panel' ],
+    include: [
+      'preact',
+      'preact/hooks',
+      'preact/compat',
+      'preact/jsx-runtime',
+      '@bpmn-io/properties-panel > classnames'
+    ]
+  }
+});
+```
+
+To run this example with Vite you also need to
+
+* import the icon as a string: `import RangeIcon from './range.svg?raw';`
+* load the entry file as a module: `<script type="module" src="./index.js"></script>`
 
 ## Building
 
